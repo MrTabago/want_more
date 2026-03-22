@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AH. I SEE YOU. 👀</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Fredoka+One&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hot-pink: #ff006e;
+    --electric-yellow: #ffbe0b;
+    --neon-green: #06d6a0;
+    --electric-blue: #3a86ff;
+    --fiery-orange: #fb5607;
+    --pure-white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    font-family: 'Fredoka One', cursive;
+    overflow-x: hidden;
+    cursor: none;
+    min-height: 100vh;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--hot-pink);
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: transform 0.1s;
+    animation: cursorPulse 0.5s infinite alternate;
+  }
+  @keyframes cursorPulse {
+    from { transform: translate(-50%,-50%) scale(1); }
+    to   { transform: translate(-50%,-50%) scale(1.5); }
+  }
+
+  /* DISCO BACKGROUND */
+  .disco-bg {
+    position: fixed; inset: 0;
+    background: linear-gradient(45deg, #0a0a0a, #1a0020, #0a0a0a);
+    z-index: 0;
+  }
+  .disco-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(255,0,110,0.05) 0deg,
+      rgba(255,190,11,0.05) 60deg,
+      rgba(58,134,255,0.05) 120deg,
+      rgba(255,0,110,0.05) 180deg
+    );
+    animation: spinBg 8s linear infinite;
+  }
+  @keyframes spinBg { to { transform: rotate(360deg) scale(2); } }
+
+  /* FLOATING EMOJI RAIN */
+  .emoji-rain {
+    position: fixed; top: -60px; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1;
+    overflow: hidden;
+  }
+  .emoji-drop {
+    position: absolute;
+    font-size: clamp(20px, 3vw, 40px);
+    animation: fall linear infinite;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+  }
+  @keyframes fall {
+    0%  { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100%{ transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* MAIN CONTAINER */
+  .main {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 40px 20px;
+    gap: 30px;
+    text-align: center;
+  }
+
+  /* TOP BANNER */
+  .alert-banner {
+    background: var(--hot-pink);
+    color: #fff;
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(14px, 2vw, 22px);
+    padding: 10px 40px;
+    width: 110%;
+    transform: rotate(-2deg);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 30px rgba(255,0,110,0.8);
+    animation: bannerShake 0.3s infinite alternate;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  @keyframes bannerShake {
+    from { transform: rotate(-2deg) translateX(-2px); }
+    to   { transform: rotate(-2deg) translateX(2px); }
+  }
+
+  /* MAIN HEADLINE */
+  .headline-wrap {
+    position: relative;
+    animation: headlineFloat 2s ease-in-out infinite alternate;
+  }
+  @keyframes headlineFloat {
+    from { transform: translateY(-10px) rotate(-1deg); }
+    to   { transform: translateY(10px) rotate(1deg); }
+  }
+
+  .headline {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(40px, 10vw, 130px);
+    line-height: 1;
+    text-transform: uppercase;
+    animation: colorCycle 0.6s infinite;
+    -webkit-text-stroke: 3px #fff;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 0 30px currentColor);
+  }
+  @keyframes colorCycle {
+    0%   { color: var(--hot-pink); }
+    16%  { color: var(--electric-yellow); }
+    33%  { color: var(--neon-green); }
+    50%  { color: var(--electric-blue); }
+    66%  { color: var(--fiery-orange); }
+    83%  { color: #b14fce; }
+    100% { color: var(--hot-pink); }
+  }
+
+  .subline {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(18px, 4vw, 52px);
+    color: var(--electric-yellow);
+    text-shadow:
+      0 0 20px var(--electric-yellow),
+      0 0 60px var(--electric-yellow),
+      4px 4px 0 var(--fiery-orange);
+    animation: sublineBounce 0.4s infinite alternate;
+    letter-spacing: 2px;
+  }
+  @keyframes sublineBounce {
+    from { transform: scale(0.97); }
+    to   { transform: scale(1.03); }
+  }
+
+  /* QUOTE BOX */
+  .quote-box {
+    background: linear-gradient(135deg, rgba(255,0,110,0.15), rgba(58,134,255,0.15));
+    border: 3px solid var(--hot-pink);
+    border-radius: 20px;
+    padding: 30px 50px;
+    max-width: 850px;
+    position: relative;
+    animation: quoteGlow 1s infinite alternate;
+    box-shadow: 0 0 40px rgba(255,0,110,0.4), inset 0 0 40px rgba(58,134,255,0.1);
+  }
+  @keyframes quoteGlow {
+    from { box-shadow: 0 0 30px rgba(255,0,110,0.5), inset 0 0 20px rgba(58,134,255,0.1); border-color: var(--hot-pink); }
+    to   { box-shadow: 0 0 60px rgba(58,134,255,0.8), inset 0 0 40px rgba(6,214,160,0.1); border-color: var(--electric-blue); }
+  }
+  .quote-text {
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(22px, 5vw, 60px);
+    color: #fff;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+    line-height: 1.2;
+    animation: quoteWiggle 1.5s ease-in-out infinite;
+  }
+  @keyframes quoteWiggle {
+    0%,100%{ letter-spacing: 1px; }
+    50% { letter-spacing: 4px; }
+  }
+  .quote-emoji {
+    font-size: clamp(40px, 8vw, 90px);
+    animation: spinEmoji 1s linear infinite;
+    display: block;
+    margin-top: 10px;
+  }
+  @keyframes spinEmoji {
+    from { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.4); }
+    to   { transform: rotate(360deg) scale(1); }
+  }
+
+  /* HYPE PILLS */
+  .hype-row {
+    display: flex; flex-wrap: wrap; gap: 15px;
+    justify-content: center;
+    max-width: 900px;
+  }
+  .hype-pill {
+    background: linear-gradient(90deg, var(--hot-pink), var(--fiery-orange));
+    color: #fff;
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(13px, 2vw, 20px);
+    padding: 10px 28px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pillPop 0.5s infinite alternate;
+    box-shadow: 0 4px 20px rgba(255,0,110,0.6);
+    cursor: default;
+  }
+  .hype-pill:nth-child(2n) {
+    background: linear-gradient(90deg, var(--electric-blue), var(--neon-green));
+    animation-delay: 0.15s;
+    box-shadow: 0 4px 20px rgba(58,134,255,0.6);
+  }
+  .hype-pill:nth-child(3n) {
+    background: linear-gradient(90deg, var(--electric-yellow), var(--neon-green));
+    color: #000;
+    animation-delay: 0.3s;
+  }
+  @keyframes pillPop {
+    from { transform: scale(0.95) rotate(-1deg); }
+    to   { transform: scale(1.07) rotate(1deg); }
+  }
+
+  /* MIDDLE SECTION */
+  .reveal-section {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .reveal-label {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(16px, 3vw, 34px);
+    color: var(--neon-green);
+    text-shadow: 0 0 20px var(--neon-green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: blink 0.7s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .big-emoji-row {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    font-size: clamp(30px, 6vw, 70px);
+  }
+  .big-emoji-row span {
+    display: inline-block;
+    animation: emojiDance 0.6s ease-in-out infinite alternate;
+  }
+  .big-emoji-row span:nth-child(2n)  { animation-delay: 0.1s; }
+  .big-emoji-row span:nth-child(3n)  { animation-delay: 0.2s; }
+  .big-emoji-row span:nth-child(4n)  { animation-delay: 0.3s; }
+  .big-emoji-row span:nth-child(5n)  { animation-delay: 0.4s; }
+  @keyframes emojiDance {
+    from { transform: translateY(0) rotate(-8deg) scale(1); }
+    to   { transform: translateY(-14px) rotate(8deg) scale(1.2); }
+  }
+
+  /* BOTTOM CALL OUT */
+  .callout {
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(16px, 3.5vw, 40px);
+    color: var(--pure-white);
+    text-shadow:
+      0 0 10px var(--hot-pink),
+      0 0 30px var(--hot-pink),
+      2px 2px 0 var(--fiery-orange);
+    max-width: 800px;
+    animation: calloutShake 0.25s infinite;
+  }
+  @keyframes calloutShake {
+    0%  { transform: translateX(0); }
+    25% { transform: translateX(-3px) rotate(-0.5deg); }
+    75% { transform: translateX(3px) rotate(0.5deg); }
+    100%{ transform: translateX(0); }
+  }
+
+  /* FLASHING BOTTOM BANNER */
+  .bottom-banner {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(16px, 3vw, 32px);
+    color: #000;
+    background: var(--electric-yellow);
+    width: 110%;
+    padding: 14px 0;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    transform: rotate(1.5deg);
+    animation: flashBanner 0.4s infinite;
+    box-shadow: 0 -4px 30px rgba(255,190,11,0.8);
+  }
+  @keyframes flashBanner {
+    0%,49%{ background: var(--electric-yellow); color: #000; }
+    50%,100%{ background: var(--hot-pink); color: #fff; }
+  }
+
+  /* STAR BURST BACKGROUND ELEMENTS */
+  .starburst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2;
+    font-size: clamp(60px, 10vw, 140px);
+    opacity: 0.06;
+    animation: starSpin 6s linear infinite;
+    user-select: none;
+  }
+  .starburst:nth-child(1) { top:5%; left:3%; animation-duration:5s; }
+  .starburst:nth-child(2) { top:10%; right:4%; animation-direction:reverse; animation-duration:7s; }
+  .starburst:nth-child(3) { bottom:8%; left:6%; animation-duration:9s; }
+  .starburst:nth-child(4) { bottom:12%; right:3%; animation-direction:reverse; animation-duration:4s; }
+  @keyframes starSpin { to { transform: rotate(360deg); } }
+
+  /* SCROLL TICKER */
+  .ticker-wrap {
+    width: 100%;
+    background: rgba(255,0,110,0.9);
+    padding: 8px 0;
+    overflow: hidden;
+    position: fixed; bottom: 0; left: 0;
+    z-index: 50;
+    border-top: 3px solid var(--electric-yellow);
+  }
+  .ticker {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker 10s linear infinite;
+    font-family: 'Lilita One', cursive;
+    font-size: clamp(14px, 2vw, 22px);
+    color: #fff;
+    letter-spacing: 3px;
+  }
+  @keyframes ticker { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Disco BG -->
+<div class="disco-bg"></div>
+
+<!-- Starburst BG -->
+<div class="starburst">⭐</div>
+<div class="starburst">💥</div>
+<div class="starburst">✨</div>
+<div class="starburst">🌟</div>
+
+<!-- Emoji Rain -->
+<div class="emoji-rain" id="emojiRain"></div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="alert-banner">🚨 BREAKING NEWS &nbsp;•&nbsp; BREAKING NEWS &nbsp;•&nbsp; BREAKING NEWS &nbsp;•&nbsp; BREAKING NEWS 🚨</div>
+
+  <div class="headline-wrap">
+    <div class="headline">OH WOW!!!</div>
+    <div class="subline">👀 THE TRUTH HAS BEEN REVEALED 👀</div>
+  </div>
+
+  <div class="hype-row">
+    <div class="hype-pill">🔥 EXPOSED 🔥</div>
+    <div class="hype-pill">💅 NO FILTER</div>
+    <div class="hype-pill">😈 WE SEE YOU</div>
+    <div class="hype-pill">🌈 TRUE COLORS</div>
+    <div class="hype-pill">💣 ICONIC</div>
+    <div class="hype-pill">🎉 CAN'T HIDE</div>
+  </div>
+
+  <div class="quote-box">
+    <div class="quote-text">
+      "Ah, I see your true colors now—<br>nice 😄"
+    </div>
+    <span class="quote-emoji">🌈</span>
+  </div>
+
+  <div class="reveal-section">
+    <div class="reveal-label">✨ WHAT DOES THIS MEAN?! ✨</div>
+    <div class="big-emoji-row">
+      <span>🔴</span><span>🟠</span><span>🟡</span><span>🟢</span><span>🔵</span><span>🟣</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    YOUR TRUE COLORS ARE ABSOLUTELY SPECTACULAR,<br>
+    STUNNING, ICONIC, LEGENDARY & AWARD-WINNING 🏆🎖️🥇
+  </div>
+
+  <div class="hype-row">
+    <div class="hype-pill">🤩 UNMATCHED</div>
+    <div class="hype-pill">🫵 THAT'S YOU</div>
+    <div class="hype-pill">💯 NO DEBATE</div>
+    <div class="hype-pill">🚀 ASCENDED</div>
+    <div class="hype-pill">😤 PERIOD</div>
+  </div>
+
+  <div style="margin-bottom: 60px;"></div>
+</div>
+
+<!-- Bottom Banner -->
+<div class="bottom-banner">🌈 NICE &nbsp;|&nbsp; 😄 SLAY &nbsp;|&nbsp; 🔥 YOU'RE UNREAL &nbsp;|&nbsp; 👑 WE SEE YOU &nbsp;|&nbsp; 🌈 NICE &nbsp;|&nbsp; 😄 SLAY 🌈</div>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    ✨ AH, I SEE YOUR TRUE COLORS NOW—NICE 😄 &nbsp;&nbsp;&nbsp;
+    🔥 WE SEE THE REAL YOU AND WE ARE OBSESSED 🔥 &nbsp;&nbsp;&nbsp;
+    💅 YOUR TRUE COLORS ARE GIVING EVERYTHING 💅 &nbsp;&nbsp;&nbsp;
+    🌈 EXPOSED. BLESSED. ICONIC. 🌈 &nbsp;&nbsp;&nbsp;
+    😄 NICE. NICE. NICE. NIIIIICE 😄 &nbsp;&nbsp;&nbsp;
+    ✨ AH, I SEE YOUR TRUE COLORS NOW—NICE 😄 &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<script>
+  // Cursor follow
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+
+  // Emoji rain
+  const emojis = ['😄','🌈','✨','🔥','💅','👀','🎉','🏆','💯','😱','🤩','💥','🌟','😈','👑','🫵'];
+  const rain = document.getElementById('emojiRain');
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'emoji-drop';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (4 + Math.random() * 7) + 's';
+    el.style.animationDelay = '-' + (Math.random() * 10) + 's';
+    el.style.fontSize = (16 + Math.random() * 30) + 'px';
+    rain.appendChild(el);
+  }
+
+  // Click burst
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 8; i++) {
+      const burst = document.createElement('div');
+      burst.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      burst.style.cssText = `
+        position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+        font-size:${24 + Math.random()*20}px;
+        pointer-events:none; z-index:99998;
+        transition: all 0.8s ease-out; transform:translate(-50%,-50%);
+      `;
+      document.body.appendChild(burst);
+      const angle = (Math.PI * 2 / 8) * i;
+      const dist  = 60 + Math.random() * 80;
+      setTimeout(() => {
+        burst.style.transform = `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(0)`;
+        burst.style.opacity = '0';
+      }, 20);
+      setTimeout(() => burst.remove(), 850);
+    }
+  });
+</script>
+</body>
+</html>
